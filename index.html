@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<!-- المبرمج مالك محمد السيد عطيه محمود النجار -->
+<html lang="ar" dir="rtl">
+<head>
+  <meta name="google-site-verification" content="A8ok09YYNhygV3bGU1AfUwyXE1kxHwYh8A7IIf3LeA4" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>المصحف الشريف</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0b1f1a">
+  <link rel="icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="apple-welcome-screen" id="appleWelcome">
+  <div class="apple-hello-main" id="appleHelloText">مرحباً</div>
+  <div class="apple-hello-lang" id="appleHelloLang">العربية</div>
+  <div class="apple-user-pill">أهلاً بك في <b>المصحف الشريف</b></div>
+  <div class="apple-sub-note">جارٍ تجهيز المصحف الشريف والسبحة ومواقيت الصلاة لك…</div>
+  <div class="apple-progress">
+    <div class="apple-progress-bar" id="appleProgressBar"></div>
+  </div>
+  <button type="button" class="ghost sm" id="skipWelcomeBtn">دخول الآن</button>
+</div>
+
+<header>
+  <h1>القرآن الكريم</h1>
+  <p>اقرأ واستمع إلى القرآن الكريم بأصوات كبار القرّاء</p>
+</header>
+
+<div class="wrap">
+  <aside class="card">
+    <input id="q" type="search" placeholder="ابحث عن سورة بالاسم أو الرقم…">
+    <div id="list"><p class="msg">جارٍ تحميل السور…</p></div>
+  </aside>
+
+  <main>
+    <section class="card">
+      <h2>مواقيت الصلاة</h2>
+      <div class="row">
+        <input id="city" value="Cairo" placeholder="المدينة (بالإنجليزية)">
+        <input id="country" value="Egypt" placeholder="الدولة (بالإنجليزية)">
+        <button type="button" id="load">تحديث</button>
+        <button type="button" id="geo" class="ghost">موقعي</button>
+      </div>
+      <div class="prayers" id="prayers"></div>
+      <div id="count"></div>
+    </section>
+
+    <section class="card" style="margin-top:18px">
+      <h2>الشيخ والرواية ولغة المصحف</h2>
+      <input id="rq" type="search" style="margin-top:10px" placeholder="ابحث عن شيخ…">
+      <div class="row">
+        <select id="reciter"></select>
+        <select id="moshaf"></select>
+        <select id="langSelect" title="لغة المصحف">
+          <option value="ar.uthmani">المصحف العربي (العثماني)</option>
+          <option value="en.sahih">English (Sahih International)</option>
+          <option value="fr.hamidullah">Français (Hamidullah)</option>
+          <option value="es.cortes">Español (Cortés)</option>
+          <option value="tr.diyanet">Türkçe (Diyanet)</option>
+          <option value="id.indonesian">Bahasa Indonesia</option>
+          <option value="ur.jalandhry">اردو (جالندھری)</option>
+          <option value="de.bubenheim">Deutsch (Bubenheim)</option>
+          <option value="ru.kuliev">Русский (Кулиев)</option>
+        </select>
+      </div>
+      <p id="rcount" class="msg" style="padding:8px">جارٍ تحميل الشيوخ…</p>
+    </section>
+
+    <section class="card" style="margin-top:18px">
+      <div id="title">اختر سورة</div>
+      <div id="bsm"></div>
+
+      <div class="audio-prompt" id="audioPrompt">
+        <span id="audioPromptText">دوس هنا لو عايز تشغل الصوت بتاع السورة</span>
+        <button type="button" class="sm" id="audioPromptBtn">دوس هنا لو عايز تشغل الصوت بتاع السورة</button>
+      </div>
+
+      <div class="sync-bar">
+        <span>وضع التتبع: <strong class="sync-badge" id="syncModeLabel">تلقائي</strong></span>
+        <span id="syncLabel">إزاحة: -١.٢ ثانية</span>
+        <div class="sync-controls">
+          <button type="button" class="ghost" id="syncSlower" title="تأخير التظليل ثانية">أخّر ١ث</button>
+          <button type="button" class="ghost" id="syncFaster" title="تقديم التظليل ثانية">قدّم ١ث</button>
+        </div>
+      </div>
+
+      <div id="reader"><div id="text" class="moshaf-page"></div></div>
+    </section>
+
+    <section class="card" style="margin-top:18px">
+      <h2>السبحة الإلكترونية</h2>
+      <div class="row">
+        <select id="dhikrSelect">
+          <option value="سُبْحَانَ اللَّهِ">سُبْحَانَ اللَّهِ</option>
+          <option value="الْحَمْدُ لِلَّهِ">الْحَمْدُ لِلَّهِ</option>
+          <option value="لَا إِلَهَ إِلَّا اللَّهُ">لَا إِلَهَ إِلَّا اللَّهُ</option>
+          <option value="اللَّهُ أَكْبَرُ">اللَّهُ أَكْبَرُ</option>
+          <option value="أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ">أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ</option>
+          <option value="custom">ذكر مخصص…</option>
+        </select>
+        <input id="customDhikr" type="text" placeholder="اكتب ذكرك هنا…" style="display:none">
+      </div>
+      <div class="tasbeeh-box">
+        <div id="activeDhikr" style="color:var(--mute);font-size:1rem">سُبْحَانَ اللَّهِ</div>
+        <div class="tasbeeh-num" id="tasbeehCount">٠</div>
+        <button type="button" class="tasbeeh-btn" id="tasbeehTap">سبّح</button>
+        <div class="row" style="max-width:300px;margin:12px auto 0">
+          <button type="button" class="ghost sm" id="tasbeehMinus">-١</button>
+          <button type="button" class="ghost sm" id="tasbeehReset">تصفير</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:18px">
+      <h2>رسالة دعوية</h2>
+      <div class="dawah-box">
+        <div class="dawah-quote" id="dawahText"></div>
+        <div class="dawah-sub" id="dawahSource"></div>
+        <div class="row" style="margin-top:14px">
+          <button type="button" class="sm" id="nextDawah">رسالة أخرى</button>
+          <button type="button" class="ghost sm" id="copyDawah">نسخ الرسالة</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="bar" id="playerBar">
+  <div class="pl">
+    <div class="meta">
+      <div class="eq" id="eq"><i></i><i></i><i></i><i></i></div>
+      <div class="txt"><b id="pTitle">اختر سورة للاستماع</b><small id="now"></small></div>
+    </div>
+    <div class="mid">
+      <div class="ctl">
+        <button type="button" class="ic" id="prev" title="السورة السابقة" aria-label="السورة السابقة">⏮</button>
+        <button type="button" class="play" id="pp" title="تشغيل / إيقاف" aria-label="تشغيل / إيقاف">▶</button>
+        <button type="button" class="ic" id="next" title="السورة التالية" aria-label="السورة التالية">⏭</button>
+      </div>
+      <div class="seek">
+        <span id="tCur">0:00</span>
+        <input type="range" id="seek" min="0" max="1000" value="0" aria-label="شريط التقدم">
+        <span id="tDur">0:00</span>
+      </div>
+    </div>
+    <div class="vol">
+      <button type="button" class="ic" id="spd" title="سرعة التشغيل">1×</button>
+      <button type="button" class="ic" id="mute" title="كتم الصوت" aria-label="كتم الصوت">🔊</button>
+      <input type="range" id="vol" min="0" max="100" value="100" aria-label="مستوى الصوت">
+    </div>
+  </div>
+  <audio id="quran" preload="metadata"></audio>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
